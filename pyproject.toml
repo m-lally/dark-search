@@ -1,0 +1,13 @@
+[project]
+name = "dark-search"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "bs4>=0.0.2",
+    "fake-useragent>=2.2.0",
+    "pysocks>=1.7.1",
+    "redis>=7.1.0",
+    "requests>=2.32.5",
+]

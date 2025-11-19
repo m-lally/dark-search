@@ -1,0 +1,35 @@
+
+services:
+  # 1. The Tor Proxy
+  # We use a container that exposes a SOCKS5 proxy
+  tor:
+    image: osminogin/tor-simple
+    restart: always
+    ports:
+      - "9050:9050"
+      - "9051:9051" # Control port
+    environment:
+      - TOR_Log=notice
+
+  # 2. The Database & Search Engine
+  # We use the official Redis Stack which includes RediSearch
+  redis:
+    image: redis/redis-stack:latest
+    restart: always
+    ports:
+      - "6379:6379"
+      - "8001:8001" # RedisInsight (GUI)
+    volumes:
+      - ./redis-data:/data
+
+  # 3. The Crawler (Your custom code)
+  crawler:
+    build: ./crawler
+    depends_on:
+      - tor
+      - redis
+    environment:
+      - REDIS_HOST=redis
+      - TOR_PROXY=socks5://tor:9050
+    volumes:
+      - ./crawler:/app
